@@ -4,13 +4,17 @@ import { escapeHtml } from '../utils/html.js';
 import { createBarsRenderer } from '../renderers/bars.js';
 import { mountArrayInput } from '../inputs/arrayInput.js';
 import { mountSearchInput } from '../inputs/searchInput.js';
-// Fiecare algoritm spune în registru ce renderer și ce fel de date de intrare folosește.
-export const RENDERERS = {
+import { createTreeRenderer } from '../renderers/tree.js';
+import { mountBstInput } from '../inputs/bstInput.js';
+
+const RENDERERS = {
   bars: createBarsRenderer,
+  tree: createTreeRenderer,
 };
-export const INPUTS = {
+const INPUTS = {
   array: mountArrayInput,
   search: mountSearchInput,
+  bst: mountBstInput,
 };
 
 const ICON_PLAY = 'M8 5l11 7-11 7z';

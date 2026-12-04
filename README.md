@@ -5,7 +5,7 @@ one comparison at a time while the matching line of pseudocode lights up.
 
 **Live demo:** https://thomas-gilca.github.io/algorithm-visualizer/#/sorting/bubble
 
-![Quick Sort, step by step](docs/quick-sort.gif)
+![Quick Sort, step by step] (docs/quick-sort.gif)
 
 ## What is inside
 
