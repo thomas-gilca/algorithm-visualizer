@@ -76,7 +76,6 @@ body {
   gap: 18px;
 }
 
-/* ---------- antet ---------- */
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -106,7 +105,7 @@ h1 {
   font-size: 14px;
 }
 
-/* ---------- setări ---------- */
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -144,7 +143,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- grila principală ---------- */
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
@@ -159,7 +158,6 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .stage-card { overflow: hidden; }
 
-/* scena: hârtie cu pătrățele, ca în caietul de mate */
 .stage {
   height: 300px;
   padding: 18px 16px 6px;
@@ -192,7 +190,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .idx { font-size: 10px; color: var(--muted); padding-top: 6px; }
 .stage.dense .val, .stage.dense .idx { visibility: hidden; }
 .bar {
-  /* --h e între 0 și 1; scădem loc pentru eticheta valorii și a indicelui */
+
   height: calc((100% - 34px) * var(--h, 0.5));
   background: var(--bar);
   border-radius: 4px 4px 1px 1px;
@@ -493,3 +491,26 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
 .node[data-state="done"] .v,
 .node[data-state="key"] .v { fill: var(--surface); }
 .empty { margin: 0; color: var(--muted); }
+
+.stage.heap { flex-direction: column; align-items: stretch; gap: 10px; }
+.heap-tree { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.heap-array { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.slot {
+  min-width: 34px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.slot .sv { display: block; font-size: 13px; }
+.slot .si { display: block; font-size: 10px; color: var(--muted); }
+.slot[data-state="compare"] { background: var(--compare); border-color: var(--compare); }
+.slot[data-state="swap"] { background: var(--swap); border-color: var(--swap); }
+.slot[data-state="done"] { background: var(--done); border-color: var(--done); }
+.slot[data-state="key"] { background: var(--key); border-color: var(--key); }
+.slot[data-state="compare"] span,
+.slot[data-state="swap"] span,
+.slot[data-state="done"] span,
+.slot[data-state="key"] span { color: var(--surface); }

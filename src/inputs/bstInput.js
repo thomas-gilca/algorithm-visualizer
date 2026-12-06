@@ -1,7 +1,7 @@
 import { buildBST } from '../algorithms/trees/tree.js';
 import { randomDistinct } from '../utils/random.js';
 
-let tree = null; // arborele curent, păstrat între operații
+let tree = null;
 
 export function mountBstInput(container, run) {
   tree ??= buildBST(randomDistinct(10));
@@ -20,12 +20,12 @@ export function mountBstInput(container, run) {
 
   function apply(op, value) {
     const steps = run({ root: tree, op, value });
-    tree = steps.at(-1).root; // ultimul pas conține arborele de după operație
+    tree = steps.at(-1).root; 
   }
 
   $('#opForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    apply(e.submitter.dataset.op, Number($('#value').value)); // submitter = butonul apăsat
+    apply(e.submitter.dataset.op, Number($('#value').value)); 
   });
   $('#random').addEventListener('click', () => {
     tree = buildBST(randomDistinct(10));

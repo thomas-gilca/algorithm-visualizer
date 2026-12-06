@@ -7,6 +7,8 @@ import heapsort from './sorting/heapsort.js';
 import linear from './searching/linear.js';
 import binary from './searching/binary.js';
 import bst from './trees/bst.js';
+import { preorder, inorder, postorder, levelorder } from './trees/traversals.js';
+import minHeap from './trees/heap.js';
 
 export const CATEGORIES = [
   { id: 'sorting', name: 'Sorting', blurb: 'Six ways to put an array in order, from O(n²) to O(n log n).' },
@@ -19,6 +21,6 @@ export const CATEGORIES = [
 
 export const algorithmsIn = (categoryId) => ALGORITHMS.filter((a) => a.category === categoryId);
 
-export const ALGORITHMS = [bubble, selection, insertion, mergesort, quicksort, heapsort, linear, binary, bst, ];
+export const ALGORITHMS = [bubble, selection, insertion, mergesort, quicksort, heapsort, linear, binary, bst, preorder, inorder, postorder, levelorder, minHeap, ];
 
 export const findAlgorithm = (id) => ALGORITHMS.find((a) => a.id === id);

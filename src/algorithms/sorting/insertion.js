@@ -19,7 +19,7 @@ export function* insertionSort(input) {
   for (let i = 1; i < n; i++) {
     const key = a[i];
     let j = i - 1;
-    let pos = i; // unde se află acum key în tablou (doar pentru afișare)
+    let pos = i; 
     yield snap({ line: 2, key: pos, msg: `i = ${i}: take key = a[${i}] = ${key}` });
 
     while (j >= 0) {
@@ -27,8 +27,6 @@ export function* insertionSort(input) {
       yield snap({ line: 3, compare: [j], key: pos, msg: `Is a[${j}] = ${a[j]} greater than key = ${key}?` });
       if (a[j] <= key) break;
 
-      // Pseudocodul face a[j + 1] = a[j]. Pentru afișare punem key în „gaură”,
-      // altfel pe ecran ar apărea aceeași valoare de două ori.
       a[j + 1] = a[j];
       a[j] = key;
       pos = j;

@@ -29,7 +29,7 @@ export function mountArrayInput(container, run) {
   $('#shuffle').addEventListener('click', () => use(randomArray(Number($('#size').value))));
 
   $('#customForm').addEventListener('submit', (e) => {
-    e.preventDefault(); // altfel formularul ar reîncărca pagina
+    e.preventDefault(); 
     try {
       use(parseArray($('#custom').value));
       $('#error').hidden = true;

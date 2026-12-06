@@ -2,14 +2,10 @@ import { Player, SPEEDS } from './player.js';
 import { ALGORITHMS, CATEGORIES } from '../algorithms/registry.js';
 import { RENDERERS, INPUTS } from './visualizer.js';
  
-// Pagina de comparație: doi algoritmi, aceleași date de intrare, un singur player.
-// URL: #/compare/<categorie>/<algoritmA>/<algoritmB>
  
-// Doar algoritmii care primesc date „pasive” au sens aici. BST și heap-ul
-// au operații (insert, delete) care schimbă structura, deci rămân pe pagina lor.
 const COMPARABLE_INPUTS = ['array', 'search', 'tree', 'graph', 'grid'];
  
-// La contoarele astea, mai puțin înseamnă mai bine; le marcăm pe câștigător.
+
 const LOWER_IS_BETTER = ['Steps', 'Comparisons', 'Swaps', 'Shifts', 'Writes', 'Expanded', 'Updates'];
  
 const ICON_PLAY = 'M8 5l11 7-11 7z';
@@ -18,30 +14,27 @@ let savedSpeed = 3;
  
 const comparable = (a) => COMPARABLE_INPUTS.includes(a.input);
  
-// Doi algoritmi merg împreună dacă primesc același fel de date (și, la grafuri,
-// dacă există măcar un graf pe care merg amândoi, de exemplu sortarea topologică cere un DAG).
+
 function compatible(a, b) {
   if (a.input !== b.input) return false;
   if (a.input !== 'graph') return true;
   const { graphs } = mergeEntries(a, b);
-  return !graphs || graphs.length > 0; // fără listă = merge pe orice graf
+  return !graphs || graphs.length > 0; 
 }
  
-// Modulul de input primește un singur „entry”; îi dăm unul care le satisface pe amândouă.
 function mergeEntries(a, b) {
   const all = (e) => e.graphs ?? null;
   const ga = all(a);
   const gb = all(b);
   return {
     ...a,
-    needsSorted: a.needsSorted || b.needsSorted, // căutare binară + liniară: ambele pe tablou sortat
+    needsSorted: a.needsSorted || b.needsSorted, 
     usesTarget: a.usesTarget || b.usesTarget,
     usesStart: a.usesStart === false && b.usesStart === false ? false : undefined,
     graphs: ga && gb ? ga.filter((g) => gb.includes(g)) : (ga ?? gb ?? undefined),
   };
 }
  
-// Alege o pereche validă pentru categoria cerută, ținând cont de ce e în URL.
 export function resolvePair(categoryId, idA, idB) {
   const inCategory = ALGORITHMS.filter((a) => comparable(a) && (!categoryId || a.category === categoryId));
   const pool = inCategory.length > 0 ? inCategory : ALGORITHMS.filter(comparable);
@@ -80,7 +73,6 @@ export function mountCompare(app, categoryId, idA, idB) {
     summary: $('#summary'),
   };
  
-  // Fiecare jumătate are scena, mesajul și contoarele ei.
   const sides = [a, b].map((entry, k) => {
     const root = app.querySelectorAll('.racer')[k];
     const q = (s) => root.querySelector(s);
@@ -98,8 +90,6 @@ export function mountCompare(app, categoryId, idA, idB) {
     .map((item) => `<li><span class="sw" style="background: ${item.color}"></span>${item.label}</li>`)
     .join('');
  
-  // Un singur player pentru amândoi: pasul k arată pasul k din A și pasul k din B.
-  // Cine termină primul rămâne pe ultimul lui pas până se termină și celălalt.
   const player = new Player(show);
   player.speed = savedSpeed;
   el.speed.value = savedSpeed;
@@ -131,8 +121,6 @@ export function mountCompare(app, categoryId, idA, idB) {
     el.speedOut.textContent = `${s} step${s === 1 ? '' : 's'}/s`;
   }
  
-  // Același input pentru amândoi. Rulăm fiecare algoritm o singură dată,
-  // apoi lipim pașii în perechi.
   function run(input) {
     for (const side of sides) {
       side.renderer.build(input);
@@ -145,7 +133,6 @@ export function mountCompare(app, categoryId, idA, idB) {
     return pairs;
   }
  
-  // Tabelul de la final: pași și contoarele finale, unul lângă altul.
   function renderSummary() {
     const finals = sides.map((s) => ({ Steps: s.steps.length - 1, ...(s.steps.at(-1).stats ?? {}) }));
     const keys = [...new Set(finals.flatMap((f) => Object.keys(f)))];
@@ -165,7 +152,6 @@ export function mountCompare(app, categoryId, idA, idB) {
       <tbody>${rows}</tbody>`;
   }
  
-  // Grid-ul se desenează cu mouse-ul pe scena din stânga.
   INPUTS[a.input](el.inputs, run, mergeEntries(a, b), sides[0].stage);
  
   const stepTo = (k) => {

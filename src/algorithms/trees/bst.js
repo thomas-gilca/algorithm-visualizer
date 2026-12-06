@@ -1,12 +1,12 @@
 import { cloneTree, newNode } from './tree.js';
 
-// O operație pe BST: input = { root, op, value }, op = 'insert' | 'search' | 'delete' | 'show'
+
 export function* bstOperation({ root, op, value }) {
-  let tree = cloneTree(root); // nu modificăm arborele primit
+  let tree = cloneTree(root); 
   let comparisons = 0;
 
   const snap = (extra) => ({
-    root: cloneTree(tree), // fiecare pas are copia lui
+    root: cloneTree(tree),
     stats: { Comparisons: comparisons },
     ...extra,
   });
@@ -62,7 +62,7 @@ export function* bstOperation({ root, op, value }) {
       return;
     }
 
-    // cazul 3: doi copii -> succesorul (cel mai mic din subarborele drept)
+
     if (node.left && node.right) {
       let succParent = node;
       let succ = node.right;
@@ -81,7 +81,7 @@ export function* bstOperation({ root, op, value }) {
       return;
     }
 
-    // cazurile 1 și 2: frunză sau un singur copil
+
     const child = node.left ?? node.right;
     if (!parent) tree = child;
     else if (parent.left === node) parent.left = child;

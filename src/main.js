@@ -6,7 +6,7 @@ import { mountCompare } from './core/Compare.js';
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
-let unmount = null; // funcția de curățenie a paginii curente
+let unmount = null; 
 
 function renderNav(activeCategory) {
   nav.innerHTML = CATEGORIES.filter((c) => algorithmsIn(c.id).length > 0)

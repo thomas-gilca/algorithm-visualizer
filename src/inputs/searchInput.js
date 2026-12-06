@@ -3,7 +3,6 @@ import { randomArray, randomInt } from '../utils/random.js';
 let shared = null;
 
 export function mountSearchInput(container, run, entry) {
-  // căutarea binară merge doar pe un tablou sortat
   const prepare = (array) => (entry.needsSorted ? [...array].sort((x, y) => x - y) : array);
   shared ??= randomArray(12);
   let array = prepare(shared);
@@ -21,7 +20,6 @@ export function mountSearchInput(container, run, entry) {
     </form>`;
   const $ = (selector) => container.querySelector(selector);
 
-  // prima căutare pe un tablou nou caută o valoare care chiar există
   const pickTarget = () => array[randomInt(0, array.length - 1)];
 
   function search() {

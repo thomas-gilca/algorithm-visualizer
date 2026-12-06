@@ -1,13 +1,13 @@
-// Playerul mută un index prin lista de pași. Nu știe nimic despre algoritmi sau desen.
-export const SPEEDS = [1, 2, 3, 5, 8, 13, 25, 50, 100]; // pași pe secundă
+
+export const SPEEDS = [1, 2, 3, 5, 8, 13, 25, 50, 100]; 
 
 export class Player {
   constructor(onChange) {
-    this.onChange = onChange; // apelată după fiecare schimbare: onChange(step, player)
+    this.onChange = onChange; 
     this.steps = [];
     this.index = 0;
     this.playing = false;
-    this.speed = 3; // index în SPEEDS
+    this.speed = 3; 
     this.timer = null;
   }
 
@@ -29,7 +29,7 @@ export class Player {
 
   play() {
     if (this.steps.length < 2) return;
-    if (this.index >= this.last) this.index = 0; // de la capăt, o luăm de la început
+    if (this.index >= this.last) this.index = 0;
     this.playing = true;
     this.emit();
     this.tick();
@@ -45,13 +45,11 @@ export class Player {
     else this.play();
   }
 
-  // oprește timerul fără să redeseneze
   stop() {
     clearTimeout(this.timer);
     this.playing = false;
   }
 
-  // setTimeout în lanț (nu setInterval): o schimbare de viteză contează de la pasul următor
   tick() {
     this.timer = setTimeout(() => {
       this.index += 1;

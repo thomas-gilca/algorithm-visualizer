@@ -6,23 +6,28 @@ import { mountArrayInput } from '../inputs/arrayInput.js';
 import { mountSearchInput } from '../inputs/searchInput.js';
 import { createTreeRenderer } from '../renderers/tree.js';
 import { mountBstInput } from '../inputs/bstInput.js';
+import { createHeapRenderer } from '../renderers/heap.js';
+import { mountTreeInput } from '../inputs/treeInput.js';
+import { mountHeapInput } from '../inputs/heapInput.js';
 
 export const RENDERERS = {
   bars: createBarsRenderer,
   tree: createTreeRenderer,
+  heap: createHeapRenderer,
 };
 export const INPUTS = {
   array: mountArrayInput,
   search: mountSearchInput,
   bst: mountBstInput,
+  tree: mountTreeInput,
+  heap: mountHeapInput,
 };
 
 const ICON_PLAY = 'M8 5l11 7-11 7z';
 const ICON_PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
 
-let savedSpeed = 3; // viteza rămâne aceeași când treci la alt algoritm
+let savedSpeed = 3;
 
-// Construiește pagina unui algoritm în `app` și întoarce o funcție de curățenie.
 export function mountVisualizer(app, entry) {
   const siblings = ALGORITHMS.filter((a) => a.category === entry.category);
   app.innerHTML = template(entry, siblings);
@@ -60,7 +65,6 @@ export function mountVisualizer(app, entry) {
   el.speed.value = savedSpeed;
   updateSpeedLabel();
 
-  // Desenează pasul curent: renderer-ul se ocupă de scenă, restul de panouri.
   function show(step, p) {
     renderer.render(step);
     el.codeLines.forEach((li, n) => li.classList.toggle('active', n === step.line));
