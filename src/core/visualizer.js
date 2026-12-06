@@ -7,11 +7,11 @@ import { mountSearchInput } from '../inputs/searchInput.js';
 import { createTreeRenderer } from '../renderers/tree.js';
 import { mountBstInput } from '../inputs/bstInput.js';
 
-const RENDERERS = {
+export const RENDERERS = {
   bars: createBarsRenderer,
   tree: createTreeRenderer,
 };
-const INPUTS = {
+export const INPUTS = {
   array: mountArrayInput,
   search: mountSearchInput,
   bst: mountBstInput,
