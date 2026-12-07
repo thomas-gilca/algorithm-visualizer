@@ -519,12 +519,13 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
   height: auto;
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-content: start;
   gap: 4px;
   padding: 16px;
 }
 .sieve-cell {
   position: relative;
-  aspect-ratio: 1;
+  height: 44px; /* înălțime fixă: Safari nu se înțelege bine cu aspect-ratio în grid */
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
@@ -534,7 +535,7 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
   font-variant-numeric: tabular-nums;
   transition: background-color 120ms linear, color 120ms linear;
 }
-.stage.numbers.wide .sieve-cell { font-size: 11px; border-radius: 4px; }
+.stage.numbers.wide .sieve-cell { height: 30px; font-size: 11px; border-radius: 4px; }
 .cell-by {
   position: absolute;
   right: 3px;
@@ -554,13 +555,15 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
 .sieve-cell[data-state="marking"] .cell-by, .sieve-cell[data-state="again"] .cell-by { color: inherit; opacity: 0.8; }
 @media (max-width: 560px) {
   .stage.numbers { gap: 2px; padding: 8px; }
-  .sieve-cell { font-size: 11px; }
+  .sieve-cell, .stage.numbers.wide .sieve-cell { height: 28px; font-size: 11px; }
   .cell-by { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sieve-cell { transition: none; }
+}
 
-  .graph-svg { width: 100%; height: 100%; }
+/* ---------- grafuri ---------- */
+.graph-svg { width: 100%; height: 100%; }
 .graph-svg .edge text.w {
   font: 12px var(--font-mono);
   fill: var(--muted);
@@ -575,5 +578,4 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
 .graph-svg .edge[data-state="removed"] line { stroke-dasharray: 4 5; opacity: 0.45; }
 .graph-svg .arrowhead { fill: var(--bar); }
 .node text.label { font-size: 12px; font-weight: 600; fill: var(--accent); }
-
-}.stage.graph .node { cursor: pointer; }
+.stage.graph .node { cursor: pointer; }
