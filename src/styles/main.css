@@ -514,3 +514,66 @@ table.summary { width: 100%; border-collapse: collapse; font-size: 14px; }
 .slot[data-state="swap"] span,
 .slot[data-state="done"] span,
 .slot[data-state="key"] span { color: var(--surface); }
+
+.stage.numbers {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 4px;
+  padding: 16px;
+}
+.sieve-cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font: 500 14px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.stage.numbers.wide .sieve-cell { font-size: 11px; border-radius: 4px; }
+.cell-by {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.sieve-cell[data-state="skip"] { color: var(--muted); opacity: 0.4; }
+.sieve-cell[data-state="composite"] { color: var(--muted); opacity: 0.55; }
+.sieve-cell[data-state="composite"] .cell-n { text-decoration: line-through; }
+.sieve-cell[data-state="prime"] { background: var(--done); border-color: var(--done); color: var(--surface); }
+.sieve-cell[data-state="current"] { background: var(--key); border-color: var(--key); color: var(--accent-ink); }
+.sieve-cell[data-state="marking"] { background: var(--swap); border-color: var(--swap); color: #fff; }
+.sieve-cell[data-state="again"] { background: var(--compare); border-color: var(--compare); color: var(--ink); }
+.sieve-cell[data-state="prime"] .cell-by, .sieve-cell[data-state="current"] .cell-by,
+.sieve-cell[data-state="marking"] .cell-by, .sieve-cell[data-state="again"] .cell-by { color: inherit; opacity: 0.8; }
+@media (max-width: 560px) {
+  .stage.numbers { gap: 2px; padding: 8px; }
+  .sieve-cell { font-size: 11px; }
+  .cell-by { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sieve-cell { transition: none; }
+
+  .graph-svg { width: 100%; height: 100%; }
+.graph-svg .edge text.w {
+  font: 12px var(--font-mono);
+  fill: var(--muted);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+.graph-svg .edge[data-state="active"] line { stroke: var(--compare); stroke-width: 3.5; }
+.graph-svg .edge[data-state="tree"] line { stroke: var(--done); stroke-width: 3.5; }
+.graph-svg .edge[data-state="path"] line { stroke: var(--swap); stroke-width: 5; }
+.graph-svg .edge[data-state="removed"] line { stroke-dasharray: 4 5; opacity: 0.45; }
+.graph-svg .arrowhead { fill: var(--bar); }
+.node text.label { font-size: 12px; font-weight: 600; fill: var(--accent); }
+
+}.stage.graph .node { cursor: pointer; }

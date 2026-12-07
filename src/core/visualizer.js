@@ -9,11 +9,17 @@ import { mountBstInput } from '../inputs/bstInput.js';
 import { createHeapRenderer } from '../renderers/heap.js';
 import { mountTreeInput } from '../inputs/treeInput.js';
 import { mountHeapInput } from '../inputs/heapInput.js';
+import { createNumbersRenderer } from '../renderers/numbers.js';
+import { mountSieveInput } from '../inputs/sieveInput.js';
+import { createGraphRenderer } from '../renderers/graph.js';
+import { mountGraphInput } from '../inputs/graphInput.js';
 
 export const RENDERERS = {
   bars: createBarsRenderer,
   tree: createTreeRenderer,
   heap: createHeapRenderer,
+  numbers: createNumbersRenderer,
+  graph: createGraphRenderer,
 };
 export const INPUTS = {
   array: mountArrayInput,
@@ -21,6 +27,8 @@ export const INPUTS = {
   bst: mountBstInput,
   tree: mountTreeInput,
   heap: mountHeapInput,
+  sieve: mountSieveInput,
+  graph: mountGraphInput,
 };
 
 const ICON_PLAY = 'M8 5l11 7-11 7z';
